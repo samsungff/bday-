@@ -1,213 +1,55 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="hi">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>Happy Birthday Disha 💖</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#251525"><title>Leenaaa 💗 A little surprise!</title>
 <style>
-*{box-sizing:border-box}
-html,body{margin:0;min-height:100%;font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;color:#38243d}
-body{
-  overflow-x:hidden;
-  background:linear-gradient(120deg,#ffd6ea,#dcd6ff,#c9f4ff,#ffe0c2);
-  background-size:400% 400%;animation:bg 12s ease infinite;
-}
-@keyframes bg{0%,100%{background-position:0 50%}50%{background-position:100% 50%}}
-body:before,body:after{content:"";position:fixed;width:280px;height:280px;border-radius:50%;filter:blur(55px);opacity:.55;z-index:-1;animation:blob 8s ease-in-out infinite alternate}
-body:before{background:#ff70b7;left:-90px;top:8%}
-body:after{background:#7ddcff;right:-100px;bottom:5%;animation-delay:2s}
-@keyframes blob{to{transform:translate(70px,-40px) scale(1.25)}}
-
-.screen{min-height:100vh;display:none;place-items:center;padding:25px;text-align:center;position:relative}
-.screen.active{display:grid;animation:show .7s ease}
-@keyframes show{from{opacity:0;transform:scale(.96) translateY(15px)}to{opacity:1;transform:none}}
-
-.card{
-  width:min(720px,94vw);padding:42px 27px;border-radius:34px;
-  background:rgba(255,255,255,.73);backdrop-filter:blur(20px);
-  border:1px solid rgba(255,255,255,.9);
-  box-shadow:0 25px 80px rgba(105,55,115,.18);
-  position:relative;overflow:hidden;
-}
-.card:before{content:"";position:absolute;width:180px;height:180px;border-radius:50%;background:#fff;opacity:.22;right:-70px;top:-70px}
-.small{font-size:.82rem;letter-spacing:.16em;font-weight:800;color:#a15d92}
-.title{font-size:clamp(2.5rem,9vw,5.6rem);line-height:.98;margin:15px 0 18px}
-.gradient{background:linear-gradient(90deg,#ff4f9a,#9a64ff,#25bde8);-webkit-background-clip:text;background-clip:text;color:transparent}
-p{font-size:1.08rem;line-height:1.75;margin:12px auto;max-width:600px}
-.btn{
-  border:0;border-radius:999px;padding:15px 28px;margin-top:18px;
-  background:linear-gradient(90deg,#ff4f9a,#a15cff);color:#fff;
-  font-weight:800;font-size:1rem;cursor:pointer;
-  box-shadow:0 12px 30px rgba(190,73,154,.28);transition:.25s;
-}
-.btn:hover{transform:translateY(-3px) scale(1.03)}
-.btn.alt{background:rgba(255,255,255,.8);color:#9b4c91;border:1px solid #fff}
-
-.giftWrap{position:relative;width:170px;height:170px;margin:18px auto 5px;display:grid;place-items:center}
-.gift{font-size:7.2rem;cursor:pointer;filter:drop-shadow(0 15px 15px rgba(120,45,100,.2));animation:gift 1.7s ease-in-out infinite}
-@keyframes gift{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-16px) rotate(2deg)}}
-.tap{font-weight:800;color:#8f5789}
-
-.floaters{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:-1}
-.f{position:absolute;font-size:22px;animation:rise linear infinite;opacity:.65}
-@keyframes rise{from{transform:translateY(110vh) rotate(0)}to{transform:translateY(-15vh) rotate(360deg)}}
-
-.reasons{display:grid;grid-template-columns:repeat(2,1fr);gap:15px;margin:25px 0}
-.reason{padding:21px;border-radius:23px;background:rgba(255,255,255,.68);text-align:left;border:1px solid rgba(255,255,255,.9);transition:.25s}
-.reason:hover{transform:translateY(-5px) rotate(.5deg);box-shadow:0 15px 30px rgba(110,60,120,.12)}
-.reason b{display:block;font-size:1.05rem;margin-bottom:6px}
-
-.message{padding:20px;border-radius:25px;background:linear-gradient(135deg,rgba(255,110,177,.12),rgba(124,107,255,.12));margin:20px 0}
-.heart{font-size:3rem;animation:pulse 1.2s infinite}
-@keyframes pulse{50%{transform:scale(1.2)}}
-
-#confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:20}
-.piece{position:absolute;width:9px;height:17px;border-radius:3px;animation:fall 3.2s linear forwards}
-@keyframes fall{to{transform:translateY(110vh) rotate(900deg);opacity:0}}
-
-.music{
-  position:fixed;right:15px;bottom:15px;z-index:30;
-  border:1px solid rgba(255,255,255,.9);background:rgba(255,255,255,.72);
-  backdrop-filter:blur(12px);padding:10px 15px;border-radius:999px;
-  font-weight:800;color:#8d4c88;display:none;box-shadow:0 10px 25px #00000012
-}
-.music.on{display:block}
-@media(max-width:560px){.reasons{grid-template-columns:1fr}.card{padding:34px 19px}.title{font-size:clamp(2.4rem,14vw,4rem)}}
-</style>
-</head>
-<body>
-<div class="floaters" id="floaters"></div>
-<div id="confetti"></div>
-<button class="music" id="musicBtn" onclick="toggleMusic()">🎵 Music On</button>
-<audio id="song" preload="auto" loop>
-  <source src="Disha.mp3" type="audio/mpeg">
-</audio>
-
-<section class="screen active" id="s1">
-  <div class="card">
-    <div class="small">✨ EK CHHOTU SA SURPRISE ✨</div>
-    <h1 class="title">Hey <span class="gradient">Disha</span> 🎀</h1>
-    <p>Okay madam 😭💗 kuch zyada hi special banane ka mann kar gaya...</p>
-    <p>Bas ek cute sa birthday surprise hai. Pehle <b>open</b> toh karo 👀</p>
-    <button class="btn" onclick="next(2)">Open B'day Gift 🎁</button>
-  </div>
-</section>
-
-<section class="screen" id="s2">
-  <div class="card">
-    <div class="small">🎁 YE WALA ACTUALLY OPEN KARNA HAI</div>
-    <div class="giftWrap">
-      <div class="gift" onclick="openGift()">🎁</div>
-    </div>
-    <h2>Gift pe tap karo Disha 👀</h2>
-    <p>Jaise hi khologe, ek chhota sa surprise + birthday song bhi chalega 🎶💖</p>
-    <div class="tap">👇 TAP THE GIFT 👇</div>
-  </div>
-</section>
-
-<section class="screen" id="s3">
-  <div class="card">
-    <div class="small">💫 THODA SA CONTEXT</div>
-    <h1 class="title">Ek saal ho gaya? 😭</h1>
-    <p>Socha nahi tha ki ek random online meeting se itni achhi friendship ban jayegi.</p>
-    <p>Haan, online hi mile the, but time ke saath tu ek normal online person se <b>thodi zyada important friend</b> ban gayi. 🫶</p>
-    <p>Random chats, bakchodi, serious talks — sab apni jagah yaad rehne wale hain. 😂</p>
-    <button class="btn" onclick="next(4)">Aage bhi hai 👀 →</button>
-  </div>
-</section>
-
-<section class="screen" id="s4">
-  <div class="card">
-    <div class="small">🌷 WHY YOU'RE ACTUALLY COOL</div>
-    <h1>Reasons? Thode toh hain 😌</h1>
-    <div class="reasons">
-      <div class="reason">🌸 <b>Easy to talk to</b> Tere saath baat karna unnecessarily awkward nahi hota.</div>
-      <div class="reason">😂 <b>Random level alag hai</b> Kabhi-kabhi conversation ka koi logic hi nahi hota. 😂</div>
-      <div class="reason">🫶 <b>Good vibes</b> Online hoke bhi somehow mood better kar deti hai.</div>
-      <div class="reason">✨ <b>Bas tu tu hai</b> Aur honestly, wahi kaafi hai.</div>
-    </div>
-    <button class="btn" onclick="next(5)">Final message 💌</button>
-  </div>
-</section>
-
-<section class="screen" id="s5">
-  <div class="card">
-    <div class="heart">💗</div>
-    <div class="small">FOR YOU, DISHA</div>
-    <h1 class="title"><span class="gradient">Happy Birthday</span> 🎂</h1>
-    <div class="message">
-      <p>Bas wish karta hoon ki tera ye new year of life mast jaye — lots of happiness, peace, good people aur bahut saari reasons to smile. ✨</p>
-      <p>Jo bhi goals hain, ek-ek karke sab complete ho. Aur haan, unnecessary tension thodi kam lena. 😭</p>
-      <p>Honestly, I'm glad ki ek random online meeting friendship mein convert ho gayi. 🫶</p>
-      <p><b>Have a beautiful birthday, Disha. Enjoy your dayyy! 🎀🎂💖</b></p>
-    </div>
-    <button class="btn" onclick="celebrate()">Disha ka Birthday Celebrate Karein 🎉</button>
-  </div>
-</section>
-
+:root{--pink:#ff9fbd;--rose:#f47fa7;--cream:#fff4e9;--ink:#321d32;--lav:#d8b8ff}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;color:#fff8fb;background:radial-gradient(circle at 15% 10%,#75405e 0,transparent 34%),radial-gradient(circle at 90% 75%,#49375e 0,transparent 38%),#251525;font-family:system-ui,-apple-system,Segoe UI,sans-serif;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.11;background-image:radial-gradient(#fff 1px,transparent 1px);background-size:23px 23px}
+.screen{min-height:100svh;display:none;align-items:center;justify-content:center;padding:24px 14px;position:relative;z-index:1}.screen.active{display:flex;animation:in .7s ease}@keyframes in{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:none}}
+.card{width:min(850px,100%);text-align:center;padding:clamp(23px,5vw,52px);border:1px solid #ffffff2b;border-radius:30px;background:#ffffff10;box-shadow:0 25px 80px #0005;backdrop-filter:blur(15px);position:relative}
+h1{font-size:clamp(3.5rem,13vw,7.3rem);line-height:.88;letter-spacing:-.07em;margin:20px 0;font-weight:850}h2{font-size:clamp(1.7rem,5vw,2.6rem);margin:10px 0 15px}p{font-size:1rem;line-height:1.85;color:#f4e5ed;max-width:650px;margin:12px auto}.eyebrow{font-size:.7rem;font-weight:850;letter-spacing:.22em;text-transform:uppercase;color:#ffd8e5}.pink{color:var(--pink)}.muted{color:#d9c5d4;font-size:.9rem}.btn{border:0;border-radius:999px;padding:14px 23px;background:linear-gradient(120deg,#ffc1d5,#ef80a8);color:#451e35;font-weight:850;cursor:pointer;margin-top:20px;box-shadow:0 10px 30px #f47fa755;transition:.2s}.btn:hover{transform:translateY(-3px) scale(1.02)}
+.sticker{position:absolute;font-size:clamp(1.7rem,5vw,3rem);filter:drop-shadow(0 5px 8px #0003);animation:wobble 3s ease-in-out infinite;user-select:none}.s1{left:5%;top:7%;transform:rotate(-12deg)}.s2{right:5%;top:10%;animation-delay:.8s}.s3{left:7%;bottom:8%;animation-delay:1.2s}.s4{right:7%;bottom:7%;animation-delay:.5s}@keyframes wobble{0%,100%{translate:0 0;rotate:-5deg}50%{translate:0 -9px;rotate:7deg}}
+.gift-area{height:250px;display:grid;place-items:center;cursor:pointer}.gift{width:170px;height:145px;position:relative;animation:bounce 2s infinite;filter:drop-shadow(0 20px 18px #0005)}@keyframes bounce{50%{transform:translateY(-12px) rotate(2deg)}}.box{position:absolute;bottom:0;left:10px;width:150px;height:105px;border-radius:9px 9px 15px 15px;background:linear-gradient(130deg,#f6a0bd,#a94e7a)}.box:after{content:"";position:absolute;left:62px;width:25px;height:100%;background:linear-gradient(90deg,#ffe8a9,#fff7d9,#d9ad66)}.lid{position:absolute;left:0;top:24px;width:170px;height:35px;border-radius:8px;background:linear-gradient(120deg,#ffc1d5,#d56d98);z-index:2}.lid:before,.lid:after{content:"";position:absolute;top:-26px;width:38px;height:27px;border:8px solid #ffe8a9;border-radius:50% 50% 5px 50%}.lid:before{left:44px;transform:rotate(25deg)}.lid:after{right:44px;transform:scaleX(-1) rotate(25deg)}.tag{position:absolute;z-index:3;right:-28px;bottom:12px;background:#fff1d7;color:#743a59;padding:8px 12px;border-radius:7px;font-size:.72rem;font-weight:900;transform:rotate(9deg)}
+.letter{max-width:690px;margin:25px auto;padding:clamp(20px,5vw,38px);background:linear-gradient(145deg,#fff5ec,#f2dbe7);color:#42283a;text-align:left;border-radius:7px 25px 7px 25px;box-shadow:0 18px 45px #0004;position:relative}.letter:before{content:"💌 DIL SE, TERE LIYE";display:block;color:#b14f79;font-weight:900;font-size:.7rem;letter-spacing:.13em;margin-bottom:18px}.letter p{font-family:Georgia,serif;color:#51384a;font-size:1.04rem;line-height:1.9;margin:13px 0}.letter .sign{color:#a64e76;font-family:Georgia,serif;font-style:italic;margin-top:20px;line-height:1.8}
+.photos{display:grid;grid-template-columns:1fr 1fr;gap:18px;max-width:620px;margin:25px auto}.photo{padding:9px;background:#fff;border-radius:14px;color:#5c2c47;box-shadow:0 12px 30px #0003;cursor:pointer;transition:.25s}.photo:nth-child(1){transform:rotate(-2deg)}.photo:nth-child(2){transform:rotate(2deg)}.photo:hover{transform:translateY(-7px) rotate(0)}.photo img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:8px;display:block}.photo b{display:block;padding:11px 3px 5px;font-size:.72rem;letter-spacing:.06em}
+.ribbon{display:inline-block;margin:24px auto 5px;padding:13px 24px;background:#f8b3ca;color:#572640;font-weight:900;clip-path:polygon(0 0,100% 0,94% 50%,100% 100%,0 100%,6% 50%);transform:rotate(-2deg)}
+.end{font-family:Georgia,serif;font-style:italic;font-size:1.25rem;line-height:1.8;color:#ffd5e4;margin:26px auto 8px}
+.modal{display:none;position:fixed;inset:0;background:#08050deF;z-index:10;place-items:center;padding:18px}.modal.open{display:grid}.modal img{max-width:95vw;max-height:88svh;object-fit:contain;border-radius:14px}.close{position:absolute;right:17px;top:14px;background:#ffffff20;color:white;border:1px solid #fff5;border-radius:50%;width:42px;height:42px;font-size:25px}
+.music{display:none;position:fixed;right:13px;bottom:13px;z-index:6;border:1px solid #ffffff35;background:#291a2bdc;color:#ffe0eb;border-radius:999px;padding:10px 14px;font-weight:800}.music.show{display:block}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:9;overflow:hidden}.piece{position:absolute;width:8px;height:13px;border-radius:3px;animation:fall 3.6s ease-in forwards}@keyframes fall{to{transform:translateY(110vh) rotate(780deg);opacity:0}}
+.float{position:fixed;bottom:-35px;z-index:0;pointer-events:none;animation:floatup linear infinite;opacity:.7}@keyframes floatup{to{transform:translateY(-110vh) rotate(30deg);opacity:0}}
+@media(max-width:560px){.card{border-radius:23px}.photos{gap:10px}.photo{padding:6px}.photo b{font-size:.62rem}.gift-area{height:220px}}
+</style></head><body>
+<div id="confetti"></div><audio id="song" preload="auto"><source src="Leena.mp3" type="audio/mpeg"></audio><button class="music" id="music" onclick="toggleMusic()">🎵 Music on</button>
+<section class="screen active" id="start"><div class="card"><span class="sticker s1">🦋</span><span class="sticker s2">💗</span><span class="sticker s3">✨</span><span class="sticker s4">🎀</span><div class="eyebrow">ek chhota sa surprise… sirf tere liye</div><h1>Heyyy<br><span class="pink">Leenaaa!</span> 🥹</h1><p>Birthday toh har saal aata hai, but kuch log waqt ke saath aur bhi zyada khaas hote jaate hain… aur tu unmein se ek hai. 💕</p><p class="muted">Ab itna bhi mat soch… aage click kar naaa 😂👇</p><button class="btn" onclick="go('gift')">Chal surprise dekh 🎁</button></div></section>
+<section class="screen" id="gift"><div class="card"><span class="sticker s1">🌷</span><span class="sticker s2">🥰</span><span class="sticker s3">💌</span><span class="sticker s4">⭐</span><div class="eyebrow">carefully packed with pyaar & memories</div><h2>Ek gift hai tere liye… <span class="pink">🎀</span></h2><div class="gift-area" onclick="openGift()"><div class="gift"><div class="lid"></div><div class="box"></div><div class="tag">for Leena ♡</div></div></div><p>Iske andar kuch baatein hain… jo shayad saamne se kehne mein thodi sharam aa jaati hai. 🙈</p><div class="muted">Gift pe tap kar, madam ji! 👆</div></div></section>
+<section class="screen" id="inside"><div class="card"><span class="sticker s1">🧸</span><span class="sticker s2">💞</span><span class="sticker s3">🌙</span><span class="sticker s4">🫶</span><div class="eyebrow">thodi si masti, thodi si feelings</div><h1 style="font-size:clamp(2.8rem,9vw,5rem)">Dear <span class="pink">Leena</span> 💗</h1>
+<div class="letter">
+<p>Sabse pehle toh <b>Happiest Birthdayyy meri Leenaaa! 🥹💗🎂</b></p>
+<p>Sochta hoon toh kitna ajeeb aur beautiful lagta hai… bachpan se lekar aaj tak, kitna kuch badal gaya, kitne phases aaye, par tu har phase mein kisi na kisi tarah mere saath rahi. Tere hone se life ki kuch cheezein bas apni si lagti hain. Aur sach kahun, main is feeling ko khona nahi chahta. 🥹</p>
+<p>Humari random baatein, chhoti-chhoti nok-jhok, hasi-mazaak aur woh bina wajah wali smiles… pata nahi kyun, par tere saath ye sab alag hi lagta hai. Teri aadat si ho gayi hai shayad — aur kuch aadatein sach mein bohot pyaari hoti hain. 🤍</p>
+<p>Bas meri wish hai ki tere saare dreams poore hon, tu life mein bohot aage jaaye, aur tere face ki ye smile kabhi kam na ho. Jo cheezein tu dil mein rakh ke wish karti hai na, kaash woh sab ek-ek karke tere paas aa jaayein. 🌷✨</p>
+<p>Aur ek baat… tere liye jo feel hota hai na, usse kisi ek word mein explain karna mushkil hai. Bas itna samajh le ki tu mere liye bohot, bohot zyada special hai. Kabhi-kabhi dil karta hai waqt thoda slow ho jaaye, aur tere saath ye chhote-chhote moments aur der tak rahein. Shayad kuch baatein kehne se zyada aankhon aur muskurahat se samajh aati hain… maybe tu samajh rahi hai. 🙃❤️</p>
+<p>Bas ek wish hai — aaj se aane wale har birthday tak, aur beech ke har ordinary din mein bhi, tu yunhi mere kareeb rahe. Teri khushi meri favourite cheezon mein se ek rahegi, aur main har baar tujhe smile karane ki koshish karta rahun. 🫶</p>
+<p><b>Happy Birthday once again, Leena! Khush reh, shine karti reh aur haan… thoda mujhe bhi yaad kar liya kar. 😂💗</b></p>
+<div class="sign">Someone who’s had a soft corner for you for longer than you probably know… 🙈💗</div>
+</div>
+<div class="ribbon">🎀 LITTLE PHOTO CORNER 🎀</div><h2>Ab kuch cute si pictures… 📸</h2><p>Ye dono photos bhi surprise ka part hain. Tap karke badi wali dekh sakti hai! 💕</p>
+<div class="photos"><div class="photo" onclick="showPhoto('leena-photo-1.webp')"><img src="leena-photo-1.webp" alt="Leena"><b>☀️ SUNSHINE VIBES</b></div><div class="photo" onclick="showPhoto('leena-photo-2.webp')"><img src="leena-photo-2.webp" alt="Leena"><b>✨ PRETTY AS ALWAYS</b></div></div>
+<div class="end">“Kuch log bas zindagi mein aate nahi…<br>woh zindagi ka sabse pyaara hissa ban jaate hain.” 🥺💞</div>
+<p>Ab smile kar de thodi si… birthday girl hai tu! 😌</p><button class="btn" onclick="celebrate()">Leena ke naam ki celebrationnn! 🎉</button><p class="muted">P.S. Ye page khatam ho sakta hai, par teri tang kheenchna nahi. 😂</p>
+</div></section>
+<div class="modal" id="modal" onclick="closePhoto(event)"><button class="close">×</button><img id="big" src="" alt="Leena"></div>
 <script>
-const song=document.getElementById("song");
-const musicBtn=document.getElementById("musicBtn");
-
-function next(n){
-  document.querySelectorAll(".screen").forEach(x=>x.classList.remove("active"));
-  document.getElementById("s"+n).classList.add("active");
-  window.scrollTo({top:0,behavior:"smooth"});
-}
-
-function openGift(){
-  song.currentTime=0;
-  song.play().catch(()=>{});
-  musicBtn.classList.add("on");
-  next(3);
-  miniBurst();
-}
-
-function toggleMusic(){
-  if(song.paused){song.play();musicBtn.textContent="🎵 Music On";}
-  else{song.pause();musicBtn.textContent="🔇 Music Off";}
-}
-
-function miniBurst(){
-  const box=document.getElementById("confetti");
-  for(let i=0;i<35;i++){
-    const e=document.createElement("i");
-    e.className="piece";
-    e.style.left=(45+Math.random()*10)+"%";
-    e.style.top="42%";
-    e.style.background=["#ff4f9a","#9a64ff","#25bde8","#ffd34d","#65d68a"][i%5];
-    e.style.animationDelay=(Math.random()*.35)+"s";
-    box.appendChild(e);
-    setTimeout(()=>e.remove(),3500);
-  }
-}
-
-function celebrate(){
-  const box=document.getElementById("confetti");
-  for(let i=0;i<140;i++){
-    const e=document.createElement("i");
-    e.className="piece";
-    e.style.left=Math.random()*100+"%";
-    e.style.top=(-20-Math.random()*30)+"px";
-    e.style.background=["#ff4f9a","#9a64ff","#25bde8","#ffd34d","#65d68a","#ff8b5e"][i%6];
-    e.style.animationDelay=Math.random()*1.1+"s";
-    e.style.transform="rotate("+Math.random()*360+"deg)";
-    box.appendChild(e);
-    setTimeout(()=>e.remove(),4500);
-  }
-}
-
-const emojis=["💖","✨","🎀","🌸","💫","💕","🎉","⭐"];
-for(let i=0;i<28;i++){
-  const e=document.createElement("span");
-  e.className="f";
-  e.textContent=emojis[i%emojis.length];
-  e.style.left=Math.random()*100+"%";
-  e.style.animationDuration=(7+Math.random()*8)+"s";
-  e.style.animationDelay=(-Math.random()*12)+"s";
-  e.style.fontSize=(15+Math.random()*17)+"px";
-  document.getElementById("floaters").appendChild(e);
-}
-</script>
-</body>
-</html>
+const song=document.getElementById('song'),music=document.getElementById('music');
+function go(id){document.querySelectorAll('.screen').forEach(x=>x.classList.remove('active'));document.getElementById(id).classList.add('active');scrollTo({top:0,behavior:'smooth'})}
+function openGift(){song.currentTime=0;song.play().catch(()=>{});music.classList.add('show');go('inside');celebrate(55)}
+function toggleMusic(){if(song.paused){song.play();music.textContent='🎵 Music on'}else{song.pause();music.textContent='🔇 Music off'}}
+function showPhoto(src){document.getElementById('big').src=src;document.getElementById('modal').classList.add('open')}
+function closePhoto(e){if(e.target.id!=='big')document.getElementById('modal').classList.remove('open')}
+function celebrate(n=130){let c=document.getElementById('confetti'),cols=['#ff9fbd','#ffe2a8','#d8b8ff','#fff4e9','#f47fa7'];for(let i=0;i<n;i++){let x=document.createElement('i');x.className='piece';x.style.left=Math.random()*100+'%';x.style.top='-15px';x.style.background=cols[i%cols.length];x.style.animationDelay=Math.random()*.8+'s';c.appendChild(x);setTimeout(()=>x.remove(),4500)}}
+let emojis=['💗','✨','🦋','🌸','💫','💕'];for(let i=0;i<22;i++){let x=document.createElement('span');x.className='float';x.textContent=emojis[i%emojis.length];x.style.left=Math.random()*100+'%';x.style.animationDuration=(9+Math.random()*13)+'s';x.style.animationDelay=(-Math.random()*20)+'s';x.style.fontSize=(14+Math.random()*18)+'px';document.body.appendChild(x)}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')document.getElementById('modal').classList.remove('open')});
+</script></body></html>
